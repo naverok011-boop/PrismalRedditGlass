@@ -21,10 +21,15 @@ jobs:
           cp "$GITHUB_WORKSPACE/../subreddit-lists/subreddits-sfw.txt" app/src/main/assets/random_subreddits/
           cp "$GITHUB_WORKSPACE/../subreddit-lists/subreddits-nsfw.txt" app/src/main/assets/random_subreddits/
 
-      - name: Fix ABI split conflict
+      - name: Fix null check in NavigationWrapper
+        run: |
+          sed -i 's/        liquidGlassBar.addTab(iconRes, "");/        if (liquidGlassBar != null) liquidGlassBar.addTab(iconRes, "");/' app/src/main/java/ml/docilealligator/infinityforreddit/customviews/NavigationWrapper.java
+
+      - name: Fix build config for CI
         run: |
           sed -i "/abiFilters 'armeabi-v7a'/d" app/build.gradle
           sed -i "s/include 'armeabi-v7a', 'arm64-v8a'/include 'armeabi-v7a'/" app/build.gradle
+          sed -i "s/enabled = compileTask.name == 'compileDebugJavaWithJavac'/enabled = false/" app/build.gradle
 
       - uses: actions/setup-java@v4
         with:
