@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Clone subreddit lists next to the repo
+        run: git clone --depth 1 https://github.com/cygnusx-1-org/subreddit-lists.git "$GITHUB_WORKSPACE/../subreddit-lists"
+
       - name: Fix ABI split conflict
         run: |
           sed -i "/abiFilters 'armeabi-v7a'/d" app/build.gradle
