@@ -25,6 +25,11 @@ jobs:
         run: |
           sed -i 's/        liquidGlassBar.addTab(iconRes, "");/        if (liquidGlassBar != null) liquidGlassBar.addTab(iconRes, "");/' app/src/main/java/ml/docilealligator/infinityforreddit/customviews/NavigationWrapper.java
 
+      - name: Glossy transparent glass look
+        run: |
+          sed -i 's/bar.setBlurRadius(dp(8f))/bar.setBlurRadius(dp(0.5f))/' prismal/src/main/java/com/matrix/prismal/PrismalTabBar.kt
+          sed -i 's/Color.argb(102,/Color.argb(20,/g' prismal/src/main/java/com/matrix/prismal/PrismalTabBar.kt
+
       - name: Fix build config for CI
         run: |
           sed -i "/abiFilters 'armeabi-v7a'/d" app/build.gradle
