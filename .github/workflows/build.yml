@@ -14,6 +14,13 @@ jobs:
       - name: Clone subreddit lists next to the repo
         run: git clone --depth 1 https://github.com/cygnusx-1-org/subreddit-lists.git "$GITHUB_WORKSPACE/../subreddit-lists"
 
+      - name: Copy subreddit lists into assets
+        run: |
+          mkdir -p app/src/main/assets/random_subreddits
+          rm -f app/src/main/assets/random_subreddits/subreddits-sfw.txt app/src/main/assets/random_subreddits/subreddits-nsfw.txt
+          cp "$GITHUB_WORKSPACE/../subreddit-lists/subreddits-sfw.txt" app/src/main/assets/random_subreddits/
+          cp "$GITHUB_WORKSPACE/../subreddit-lists/subreddits-nsfw.txt" app/src/main/assets/random_subreddits/
+
       - name: Fix ABI split conflict
         run: |
           sed -i "/abiFilters 'armeabi-v7a'/d" app/build.gradle
