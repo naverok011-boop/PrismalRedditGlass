@@ -26,6 +26,10 @@ jobs:
         run: |
           python3 ci/patch_nav.py .
 
+      - name: Add missing string resource
+        run: |
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <string name="content_description_create_post">Create post</string>' '</resources>' > app/src/main/res/values/strings_liquid_glass.xml
+
       - name: Fix null check in NavigationWrapper
         run: |
           sed -i 's/        liquidGlassBar.addTab(iconRes, "");/        if (liquidGlassBar != null) liquidGlassBar.addTab(iconRes, "");/' app/src/main/java/ml/docilealligator/infinityforreddit/customviews/NavigationWrapper.java
